@@ -1,10 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { Listing } from "@/types/listing";
+import {ContentResponse} from "@/lib/api/aspida/@types";
 
 interface ListingCardProps {
-  listing: Listing;
+  listing: ContentResponse;
 }
 
 export default function ListingCard({ listing }: ListingCardProps) {
