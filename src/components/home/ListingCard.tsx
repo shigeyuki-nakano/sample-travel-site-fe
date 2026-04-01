@@ -1,10 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { Listing } from "@/types/listing";
+import {ContentResponse} from "@/lib/api/aspida/@types";
 
 interface ListingCardProps {
-  listing: Listing;
+  listing: ContentResponse;
 }
 
 export default function ListingCard({ listing }: ListingCardProps) {
@@ -61,12 +61,14 @@ export default function ListingCard({ listing }: ListingCardProps) {
         </div>
 
         {/* Rating */}
-        <div className="flex items-center gap-1 text-sm flex-shrink-0 ml-2">
-          <svg viewBox="0 0 32 32" className="w-3.5 h-3.5 fill-current" aria-hidden="true">
-            <path d="M15.094 1.579l-4.124 8.885-9.86 1.27a1 1 0 0 0-.542 1.736l7.293 6.565-1.965 9.852a1 1 0 0 0 1.483 1.061L16 25.951l8.625 4.997a1 1 0 0 0 1.482-1.06l-1.965-9.853 7.293-6.565a1 1 0 0 0-.541-1.735l-9.86-1.271-4.124-8.885a1 1 0 0 0-1.816 0z" />
-          </svg>
-          <span>{listing.rating}</span>
-        </div>
+        {listing.rating !== null && (
+          <div className="flex items-center gap-1 text-sm flex-shrink-0 ml-2">
+            <svg viewBox="0 0 32 32" className="w-3.5 h-3.5 fill-current" aria-hidden="true">
+              <path d="M15.094 1.579l-4.124 8.885-9.86 1.27a1 1 0 0 0-.542 1.736l7.293 6.565-1.965 9.852a1 1 0 0 0 1.483 1.061L16 25.951l8.625 4.997a1 1 0 0 0 1.482-1.06l-1.965-9.853 7.293-6.565a1 1 0 0 0-.541-1.735l-9.86-1.271-4.124-8.885a1 1 0 0 0-1.816 0z" />
+            </svg>
+            <span>{listing.rating}</span>
+          </div>
+        )}
       </div>
     </article>
   );
