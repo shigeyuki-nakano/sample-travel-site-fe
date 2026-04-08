@@ -1,4 +1,11 @@
 /* eslint-disable */
+export type ErrorResponse = {
+  /** エラー種別（例: CONTENT_NOT_FOUND） */
+  type: string;
+  /** エラーメッセージ */
+  message: string;
+}
+
 export type ContentResponse = {
   /** コンテンツID */
   id: number;
@@ -26,9 +33,4 @@ export type ContentResponse = {
 
 export type ContentsListResponse = {
   contents: ContentResponse[];
-}
-
-export type ErrorResponse = {
-  /** エラーメッセージ */
-  message?: string | undefined;
 }
