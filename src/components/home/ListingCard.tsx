@@ -1,14 +1,14 @@
 "use client";
 
-import { useState } from "react";
 import {ContentResponse} from "@/lib/api/aspida/@types";
+import {useFavorite} from "@/hooks/useFavorite";
 
 interface ListingCardProps {
   listing: ContentResponse;
 }
 
 export default function ListingCard({ listing }: ListingCardProps) {
-  const [isFav, setIsFav] = useState(listing.isFavorite);
+  const { isFav, isLoading, error, toggleFavorite } = useFavorite(listing.id, listing.isFavorite);
 
   return (
     <article className="group cursor-pointer">
@@ -24,9 +24,10 @@ export default function ListingCard({ listing }: ListingCardProps) {
         <button
           onClick={(e) => {
             e.preventDefault();
-            setIsFav((prev) => !prev);
+            toggleFavorite();
           }}
-          className="absolute top-3 right-3 p-1.5 hover:scale-110 transition-transform"
+          disabled={isLoading}
+          className="absolute top-3 right-3 p-1.5 hover:scale-110 transition-transform disabled:opacity-50 disabled:pointer-events-none"
           aria-label={isFav ? "お気に入りから削除" : "お気に入りに追加"}
         >
           <svg viewBox="0 0 32 32" className="w-6 h-6" aria-hidden="true">
@@ -46,6 +47,13 @@ export default function ListingCard({ listing }: ListingCardProps) {
           </div>
         )}
       </div>
+
+      {/* Error notification */}
+      {error && (
+        <div role="alert" className="text-red-500 text-xs mb-1">
+          {error}
+        </div>
+      )}
 
       {/* Info */}
       <div className="flex justify-between items-start">
